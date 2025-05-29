@@ -1,0 +1,316 @@
+
+:root {
+    --primary: #2E003E;
+    --secondary: #B075C2;
+    --light: #FFFFFF;
+    --gray: #F3F3F3;
+    --dark-gray: #D9D9D9;
+    --overlay: rgba(46, 0, 62, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+ position: relative;
+            min-height: 100vh;
+             background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.95)),
+        url('imgs/moralia.jpeg');
+    filter: brightness(0.7) contrast(1.2) saturate(0.9);
+    background-blend-mode: multiply;  
+                             font-family: 'Montserrat', sans-serif;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--light);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    min-height: 600px;
+}
+
+.hero-side {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--light);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-side::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.hero-side::after {
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    left: -30px;
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.tagline {
+    font-style: italic;
+    opacity: 0.9;
+    font-size: 14px;
+    margin-bottom: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.hero-text p {
+    font-size: 14px;
+    opacity: 0.9;
+    max-width: 80%;
+}
+
+.form-side {
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--secondary);
+    margin-right: 15px;
+    font-weight: 500;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 2px;
+    background: var(--dark-gray);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 66%;
+    background: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.category-tab {
+    padding: 8px 16px;
+    background: var(--gray);
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.category-content {
+    display: none;
+}
+
+.category-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.genre-card {
+    border: 1px solid var(--dark-gray);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    height: 100px;
+}
+
+.genre-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.genre-card.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+.genre-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.genre-card:hover .genre-image {
+    transform: scale(1.05);
+}
+
+.genre-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, var(--overlay));
+    height: 50%;
+    z-index: 1;
+}
+
+.genre-name {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.genre-card.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.actions {
+    margin-top: auto;
+    display: flex;
+    gap: 15px;
+}
+
+.continue-btn {
+    background: var(--primary);
+    color: var(--light);
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.continue-btn:hover {
+    background: #3d0153;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 0, 62, 0.3);
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--secondary);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.back-btn:hover {
+    background: rgba(176, 117, 194, 0.1);
+}
