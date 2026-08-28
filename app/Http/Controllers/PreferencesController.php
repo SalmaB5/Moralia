@@ -16,26 +16,24 @@ class PreferencesController extends Controller
     {
         $validated = $request->validate([
             'categories' => 'required|array|min:3',
-            'categories.*' => 'string|in:anime,manga,film,serie,games,music,documentaries,books'
+            'categories.*' => 'string|in:anime,manga,movies,series,games,music,documentaries,books'
         ]);
 
-        // Stockage en session
         session(['selected_categories' => $validated['categories']]);
 
-        // Redirection vers la page des catégories
         return redirect()->route('categories');
     }
 
     public function showCategories(Request $request)
     {
-        // Vérifie si les catégories sont en session
         if (!$request->session()->has('selected_categories')) {
             return redirect()->route('preferences');
         }
 
         return view('categories', [
             'selectedCategories' => session('selected_categories'),
-            'genres' => config('genres') // Assurez-vous d'avoir config/genres.php
+            'genres' => config('genres'),
+            'vibes' => ['emotional', 'intense', 'epic', 'wholesome', 'dark', 'fun']
         ]);
     }
 
@@ -43,19 +41,19 @@ class PreferencesController extends Controller
     {
         $validated = $request->validate([
             'genres' => 'required|array',
-            'genres.*' => 'array|min:3'
+            'genres.*' => 'array|min:3',
+            'vibes' => 'required|array|min:1'
         ]);
 
-        // Enregistrement en base de données
         auth()->user()->preferences()->updateOrCreate(
             ['user_id' => auth()->id()],
             [
                 'selected_categories' => session('selected_categories'),
-                'selected_genres' => $validated['genres']
+                'selected_genres' => $validated['genres'],
+                'selected_vibes' => $validated['vibes']
             ]
         );
 
-        // Nettoyage de la session
         $request->session()->forget('selected_categories');
 
         return redirect()->route('thankyou');

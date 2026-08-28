@@ -13,15 +13,22 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
+
 // Routes authentifiées
 Route::middleware('auth')->group(function () {
     // Préférences
-    Route::get('/preferences', [PreferencesController::class, 'showPreferences'])->name('preferences');
-    Route::post('/process-categories', [PreferencesController::class, 'processCategories'])->name('process.categories');
-    Route::get('/categories', [PreferencesController::class, 'showCategories'])->name('categories');
-    Route::post('/save-preferences', [PreferencesController::class, 'savePreferences'])->name('save.preferences');
-    Route::get('/thankyou', [PreferencesController::class, 'showThankYou'])->name('thankyou');
+   
     
+
+    
+Route::get('/preferences', [PreferencesController::class, 'showPreferences'])->name('preferences');
+Route::post('/process-categories', [PreferencesController::class, 'processCategories'])->name('process.categories');
+Route::get('/categories', [PreferencesController::class, 'showCategories'])->name('categories');
+Route::post('/save-preferences', [PreferencesController::class, 'savePreferences'])->name('save.preferences');
+    Route::get('/thankyou', [PreferencesController::class, 'showThankYou'])->name('thankyou');
+
+// Recommandations
+Route::get('/recommendations', [CategorieController::class, 'recommendations'])->name('recommendations');
     // Dashboard
     Route::get('/home', [AuthController::class, 'home'])->name('home');
     
@@ -32,12 +39,7 @@ Route::middleware('auth')->group(function () {
 // Redirection par défaut
 Route::redirect('/', '/login');
 
-Route::get('/recommandations',function(){
-    return view('recommandations');
-});
-Route::get('/detail',function(){
-    return view('detail');
-});
+
 Route::get('/movies', [CategorieController::class, 'afficherMovies'])->name('movies.index');
 Route::get('/series', [CategorieController::class, 'afficherSeries'])->name('series.index');
 Route::get('/games', [CategorieController::class, 'afficherGames'])->name('games.index');
@@ -62,3 +64,5 @@ Route::get('/', [CategorieController::class, 'home'])->name('home');
 Route::get('/books/{id}', [CategorieController::class, 'showBookDetail'])->name('books.detail');
 Route::get('/movies/{id}', [CategorieController::class, 'showMovieDetail'])->name('movies.detail');
 Route::get('/music/{id}', [CategorieController::class, 'showMusicDetail'])->name('music.detail');
+
+Route::get('/recommendations', [CategorieController::class, 'filteredRecommendations'])->name('filtered.recommendations');

@@ -23,19 +23,23 @@
         
         <div class="form-side">
             <div class="progress-container">
-                <span class="progress-text">Step 2 of 3</span>
+                <span class="progress-text">Step 2 of 2</span>
                 <div class="progress-bar">
                     <div class="progress"></div>
                 </div>
             </div>
             
-            <h1>Your favorite genres</h1>
-            <p class="subtitle">Select at least 3 genres per category</p>
+            <h1>Your Preferences</h1>
+            <p class="subtitle">Select at least 3 genres per category and your preferred vibes</p>
             
             <form method="POST" action="{{ route('save.preferences') }}" id="categoriesForm">
                 @csrf
                 <input type="hidden" name="selected_categories" value="{{ json_encode($selectedCategories) }}">
                 
+                <!-- Vibes Selection -->
+              
+                
+                <!-- Genres Selection -->
                 <div class="category-tabs">
                     @foreach($selectedCategories as $category)
                         <div class="category-tab {{ $loop->first ? 'active' : '' }}" data-tab="{{ $category }}">
@@ -70,7 +74,7 @@
                 
                 <div class="actions">
                     <a href="{{ route('preferences') }}" class="back-btn">Back</a>
-                    <button type="submit" class="continue-btn">Finish</button>
+                    <button type="submit" class="continue-btn">Finish & See Recommendations</button>
                 </div>
             </form>
         </div>
@@ -92,12 +96,14 @@
             });
         });
         
-        // Genre selection
-        document.querySelectorAll('.genre-card').forEach(card => {
+        // Genre and Vibe selection
+        document.querySelectorAll('.genre-card, .vibe-option').forEach(card => {
             card.addEventListener('click', function() {
                 this.classList.toggle('selected');
                 const checkbox = this.querySelector('input[type="checkbox"]');
-                checkbox.checked = !checkbox.checked;
+                if (checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                }
                 
                 // Animation
                 this.style.transform = 'scale(0.97)';
@@ -109,10 +115,18 @@
 
         // Form validation
         document.getElementById('categoriesForm').addEventListener('submit', function(e) {
-            const tabs = document.querySelectorAll('.category-tab');
             let isValid = true;
             let errorMessage = '';
             
+            // Validate vibes
+            const selectedVibes = document.querySelectorAll('.vibe-option.selected');
+            if (selectedVibes.length < 1) {
+                isValid = false;
+                errorMessage += "- Select at least 1 vibe\n";
+            }
+            
+            // Validate genres
+            const tabs = document.querySelectorAll('.category-tab');
             tabs.forEach(tab => {
                 const category = tab.getAttribute('data-tab');
                 const selectedGenres = document.querySelectorAll(`#${category}-content .genre-card.selected`);
